@@ -1,0 +1,543 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Digital Fluency | Practical Computer Skills for Kids & Adults</title>
+  <meta name="description" content="Digital Fluency teaches practical computer skills from entry level to mastery. In-person setup + remote sessions for schools, parents, and individuals.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --navy: #0f2c4c;
+      --navy-light: #1a3d66;
+      --teal: #0d9488;
+      --teal-light: #14b8a6;
+      --cream: #f8f6f2;
+      --text: #1e293b;
+      --text-light: #64748b;
+      --white: #ffffff;
+      --border: #e2e8f0;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: 'Inter', system-ui, -apple-system, sans-serif;
+      color: var(--text);
+      line-height: 1.6;
+      background: var(--white);
+    }
+    .container { max-width: 1120px; margin: 0 auto; padding: 0 24px; }
+    header {
+      background: var(--white);
+      border-bottom: 1px solid var(--border);
+      position: sticky;
+      top: 0;
+      z-index: 100;
+    }
+    nav {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      height: 72px;
+    }
+    .logo {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      font-weight: 700;
+      font-size: 1.25rem;
+      color: var(--navy);
+      text-decoration: none;
+    }
+    .logo img { width: 42px; height: 42px; object-fit: contain; }
+    .nav-links { display: flex; gap: 28px; align-items: center; }
+    .nav-links a { color: var(--text); text-decoration: none; font-weight: 500; font-size: 0.95rem; }
+    .nav-links a:hover { color: var(--teal); }
+    .btn {
+      display: inline-block;
+      background: var(--teal);
+      color: white;
+      padding: 12px 24px;
+      border-radius: 8px;
+      text-decoration: none;
+      font-weight: 600;
+      transition: background 0.2s;
+    }
+    .btn:hover { background: var(--teal-light); }
+    .btn-outline {
+      background: transparent;
+      color: var(--navy);
+      border: 2px solid var(--navy);
+    }
+    .btn-outline:hover { background: var(--navy); color: white; }
+    .hero {
+      padding: 80px 0 60px;
+      background: linear-gradient(180deg, #f0f9ff 0%, var(--white) 100%);
+    }
+    .hero-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 60px;
+      align-items: center;
+    }
+    .hero h1 {
+      font-size: 3.2rem;
+      line-height: 1.1;
+      font-weight: 800;
+      color: var(--navy);
+      margin-bottom: 20px;
+    }
+    .hero h1 span { color: var(--teal); }
+    .hero p.lead {
+      font-size: 1.2rem;
+      color: var(--text-light);
+      margin-bottom: 32px;
+      max-width: 520px;
+    }
+    .hero-buttons { display: flex; gap: 16px; flex-wrap: wrap; }
+    .hero-image img {
+      width: 100%;
+      border-radius: 16px;
+      box-shadow: 0 20px 40px rgba(15, 44, 76, 0.12);
+    }
+    section { padding: 80px 0; }
+    .section-title {
+      font-size: 2.2rem;
+      font-weight: 800;
+      color: var(--navy);
+      text-align: center;
+      margin-bottom: 16px;
+    }
+    .section-subtitle {
+      text-align: center;
+      color: var(--text-light);
+      max-width: 640px;
+      margin: 0 auto 48px;
+      font-size: 1.1rem;
+    }
+    .problem {
+      background: var(--cream);
+    }
+    .problem-content {
+      max-width: 720px;
+      margin: 0 auto;
+      text-align: center;
+      font-size: 1.15rem;
+    }
+    .problem-content strong { color: var(--navy); }
+    .courses-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+      gap: 24px;
+      margin-top: 40px;
+    }
+    .course-card {
+      background: white;
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 28px 24px;
+      transition: transform 0.2s, box-shadow 0.2s;
+    }
+    .course-card:hover {
+      transform: translateY(-4px);
+      box-shadow: 0 12px 24px rgba(15, 44, 76, 0.08);
+    }
+    .course-card h3 {
+      color: var(--navy);
+      font-size: 1.3rem;
+      margin-bottom: 8px;
+    }
+    .course-card .level {
+      color: var(--teal);
+      font-weight: 600;
+      font-size: 0.85rem;
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
+      margin-bottom: 12px;
+    }
+    .course-card ul {
+      list-style: none;
+      margin-top: 16px;
+    }
+    .course-card li {
+      padding: 6px 0;
+      padding-left: 20px;
+      position: relative;
+      color: var(--text-light);
+      font-size: 0.95rem;
+    }
+    .course-card li::before {
+      content: "✓";
+      position: absolute;
+      left: 0;
+      color: var(--teal);
+      font-weight: bold;
+    }
+    .how-it-works {
+      background: var(--navy);
+      color: white;
+    }
+    .how-it-works .section-title { color: white; }
+    .how-it-works .section-subtitle { color: #cbd5e1; }
+    .steps {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+      gap: 32px;
+      margin-top: 48px;
+    }
+    .step {
+      text-align: center;
+    }
+    .step-number {
+      width: 56px;
+      height: 56px;
+      background: var(--teal);
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-weight: 700;
+      font-size: 1.3rem;
+      margin: 0 auto 16px;
+    }
+    .step h3 { margin-bottom: 8px; }
+    .step p { color: #cbd5e1; font-size: 0.95rem; }
+    .about-grid {
+      display: grid;
+      grid-template-columns: 1fr 1.2fr;
+      gap: 60px;
+      align-items: center;
+    }
+    .about-image img {
+      width: 100%;
+      border-radius: 16px;
+    }
+    .about-content h2 { text-align: left; margin-bottom: 20px; }
+    .about-content p { margin-bottom: 16px; color: var(--text-light); }
+    .levels-image {
+      text-align: center;
+      margin: 40px 0;
+    }
+    .levels-image img {
+      max-width: 100%;
+      border-radius: 12px;
+    }
+    .audience {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      gap: 32px;
+      margin-top: 40px;
+    }
+    .audience-card {
+      background: var(--cream);
+      padding: 32px;
+      border-radius: 12px;
+    }
+    .audience-card h3 { color: var(--navy); margin-bottom: 12px; }
+    .form-section {
+      background: var(--cream);
+    }
+    form {
+      max-width: 560px;
+      margin: 0 auto;
+      background: white;
+      padding: 40px;
+      border-radius: 16px;
+      box-shadow: 0 4px 20px rgba(15, 44, 76, 0.06);
+    }
+    .form-group { margin-bottom: 20px; }
+    label { display: block; font-weight: 600; margin-bottom: 6px; color: var(--navy); }
+    input, select, textarea {
+      width: 100%;
+      padding: 12px 14px;
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      font-family: inherit;
+      font-size: 1rem;
+    }
+    input:focus, select:focus, textarea:focus {
+      outline: none;
+      border-color: var(--teal);
+    }
+    textarea { min-height: 120px; resize: vertical; }
+    .form-note {
+      text-align: center;
+      margin-top: 16px;
+      font-size: 0.9rem;
+      color: var(--text-light);
+    }
+    .payments {
+      text-align: center;
+      margin-top: 40px;
+    }
+    .payments h3 { margin-bottom: 16px; color: var(--navy); }
+    .payment-methods {
+      display: flex;
+      justify-content: center;
+      gap: 20px;
+      flex-wrap: wrap;
+      font-weight: 500;
+    }
+    .payment-methods span {
+      background: white;
+      padding: 8px 16px;
+      border-radius: 20px;
+      border: 1px solid var(--border);
+    }
+    footer {
+      background: var(--navy);
+      color: white;
+      padding: 40px 0;
+      text-align: center;
+    }
+    footer p { color: #94a3b8; }
+    @media (max-width: 768px) {
+      .hero-grid, .about-grid { grid-template-columns: 1fr; gap: 40px; }
+      .hero h1 { font-size: 2.4rem; }
+      .nav-links { display: none; }
+      section { padding: 60px 0; }
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="container">
+      <nav>
+        <a href="#" class="logo">
+          <img src="imagine_images/a18c37eb-22b7-4f63-a372-5e90a05205f0.jpg" alt="Digital Fluency logo">
+          Digital Fluency
+        </a>
+        <div class="nav-links">
+          <a href="#courses">Courses</a>
+          <a href="#how-it-works">How It Works</a>
+          <a href="#about">About</a>
+          <a href="#contact" class="btn">Get Started</a>
+        </div>
+      </nav>
+    </div>
+  </header>
+
+  <section class="hero">
+    <div class="container">
+      <div class="hero-grid">
+        <div>
+          <h1>The computer skills schools are <span>no longer teaching</span></h1>
+          <p class="lead">Practical, hands-on computer fundamentals for kids and adults. From keyboard basics and copy/paste to full digital fluency. In-person setup, then fully remote.</p>
+          <div class="hero-buttons">
+            <a href="#contact" class="btn">Book a Session</a>
+            <a href="#courses" class="btn btn-outline">View Courses</a>
+          </div>
+        </div>
+        <div class="hero-image">
+          <img src="imagine_images/68df7ba1-b1ff-4c58-8b59-1e0da0910f19.jpg" alt="Instructor helping a student learn computer skills">
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="problem">
+    <div class="container">
+      <div class="problem-content">
+        <h2 class="section-title">A real gap in education</h2>
+        <p>A local teacher recently shared that students in her class didn’t know how to copy and paste using a keyboard. Many kids today grow up around devices but never learn the fundamentals of actually using a computer — typing, file management, keyboard shortcuts, browser basics, and digital organization.</p>
+        <p style="margin-top: 16px;">These skills matter. They’re the foundation for schoolwork, future jobs, and confidently using technology as it continues to evolve with AI and new tools.</p>
+      </div>
+    </div>
+  </section>
+
+  <section id="courses">
+    <div class="container">
+      <h2 class="section-title">Courses for every level</h2>
+      <p class="section-subtitle">Start where you are. Build real confidence and competence with computers, whether you're brand new or ready to go deeper.</p>
+      
+      <div class="levels-image">
+        <img src="imagine_images/0e151095-66b3-4140-86dd-bbf24979f51a.jpg" alt="Progressive computer skill levels">
+      </div>
+
+      <div class="courses-grid">
+        <div class="course-card">
+          <div class="level">Entry Level</div>
+          <h3>Computer Basics</h3>
+          <p>Perfect for complete beginners — kids or adults who have never really learned how to use a computer.</p>
+          <ul>
+            <li>Mouse, trackpad & keyboard basics</li>
+            <li>Typing fundamentals & posture</li>
+            <li>Copy, paste, cut & undo</li>
+            <li>Files, folders & saving work</li>
+            <li>Using a web browser safely</li>
+            <li>Basic digital safety</li>
+          </ul>
+        </div>
+        <div class="course-card">
+          <div class="level">Intermediate</div>
+          <h3>Everyday Computing</h3>
+          <p>Build solid daily-use skills for school, work, and personal projects.</p>
+          <ul>
+            <li>Keyboard shortcuts that save time</li>
+            <li>Word processing & documents</li>
+            <li>Spreadsheets & simple data</li>
+            <li>Email & online accounts</li>
+            <li>Cloud storage (Google Drive, etc.)</li>
+            <li>Typing speed & accuracy</li>
+          </ul>
+        </div>
+        <div class="course-card">
+          <div class="level">Expert</div>
+          <h3>Productivity & Control</h3>
+          <p>Take ownership of your computer and work more efficiently.</p>
+          <ul>
+            <li>Advanced file organization</li>
+            <li>Troubleshooting common issues</li>
+            <li>Security & privacy practices</li>
+            <li>Multi-tasking & window management</li>
+            <li>Productivity tools & workflows</li>
+            <li>Introduction to useful software</li>
+          </ul>
+        </div>
+        <div class="course-card">
+          <div class="level">Master</div>
+          <h3>Digital Fluency</h3>
+          <p>Confident, modern computer use — ready for school, work, and emerging technology.</p>
+          <ul>
+            <li>Professional workflows</li>
+            <li>Using AI tools effectively</li>
+            <li>Automation & time-saving habits</li>
+            <li>Cross-device continuity</li>
+            <li>Creating & managing digital projects</li>
+            <li>Lifelong learning habits</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="how-it-works" id="how-it-works">
+    <div class="container">
+      <h2 class="section-title">How it works</h2>
+      <p class="section-subtitle">Designed to be flexible for families and schools. Start in person, continue remotely.</p>
+      <div class="steps">
+        <div class="step">
+          <div class="step-number">1</div>
+          <h3>Initial Setup</h3>
+          <p>In-person session (or remote if preferred) to assess current level, set up accounts, and establish the foundation.</p>
+        </div>
+        <div class="step">
+          <div class="step-number">2</div>
+          <h3>Structured Learning</h3>
+          <p>Progress through the chosen course level with clear lessons, practice, and real-world exercises.</p>
+        </div>
+        <div class="step">
+          <div class="step-number">3</div>
+          <h3>Remote Sessions</h3>
+          <p>Continue fully online via screen share and remote desktop. Convenient for ongoing tutoring or school programs.</p>
+        </div>
+        <div class="step">
+          <div class="step-number">4</div>
+          <h3>Independence</h3>
+          <p>Students gain real confidence and the ability to keep learning on their own.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <div class="container">
+      <h2 class="section-title">Who this is for</h2>
+      <div class="audience">
+        <div class="audience-card">
+          <h3>Schools & Teachers</h3>
+          <p>Hire me independently to run a class, after-school program, or workshop. Perfect for filling the computer literacy gap. Group sessions available, with the option to continue remotely.</p>
+        </div>
+        <div class="audience-card">
+          <h3>Parents</h3>
+          <p>Give your child the practical computer skills that aren’t being taught in school. One-on-one or small group options. Builds confidence for schoolwork and the future.</p>
+        </div>
+        <div class="audience-card">
+          <h3>Adults</h3>
+          <p>Never too late to learn. Whether you’re starting from scratch or want to get more efficient, these courses are designed to be clear, patient, and practical.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="about" style="background: var(--cream);">
+    <div class="container">
+      <div class="about-grid">
+        <div class="about-image">
+          <img src="imagine_images/68df7ba1-b1ff-4c58-8b59-1e0da0910f19.jpg" alt="Teaching computer skills">
+        </div>
+        <div class="about-content">
+          <h2 class="section-title" style="text-align: left;">Why I do this</h2>
+          <p>I’m 30 years old and have used computers my entire life. I’m passionate about typing, the fundamentals, and helping people actually understand how to use a computer — not just consume content on one.</p>
+          <p>Having strong computer fundamentals is one of the most useful skills you can develop as technology and AI continue to grow. I want to make sure kids (and adults) aren’t left behind because no one taught them the basics.</p>
+          <p>Whether it’s a school looking for an independent instructor or a parent who wants their child to be confident with a keyboard, I’m here to help.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="form-section" id="contact">
+    <div class="container">
+      <h2 class="section-title">Get started</h2>
+      <p class="section-subtitle">Tell me a bit about what you need. I’ll reply with availability and next steps.</p>
+      
+      <form action="https://formspree.io/f/YOUR_FORM_ID" method="POST">
+        <div class="form-group">
+          <label for="name">Name</label>
+          <input type="text" id="name" name="name" required>
+        </div>
+        <div class="form-group">
+          <label for="email">Email</label>
+          <input type="email" id="email" name="email" required>
+        </div>
+        <div class="form-group">
+          <label for="type">I’m interested in</label>
+          <select id="type" name="type">
+            <option value="school">Hiring for a school / class</option>
+            <option value="parent">Tutoring for my child</option>
+            <option value="adult">Adult lessons</option>
+            <option value="other">Something else</option>
+          </select>
+        </div>
+        <div class="form-group">
+          <label for="level">Preferred starting level</label>
+          <select id="level" name="level">
+            <option value="entry">Entry Level</option>
+            <option value="intermediate">Intermediate</option>
+            <option value="expert">Expert</option>
+            <option value="master">Master</option>
+            <option value="unsure">Not sure yet</option>
+          </select>
+        </div>
+        <div class="form-group">
+          <label for="message">Message</label>
+          <textarea id="message" name="message" placeholder="Tell me about the student(s), preferred schedule, or any questions..."></textarea>
+        </div>
+        <button type="submit" class="btn" style="width: 100%; text-align: center;">Send Inquiry</button>
+        <p class="form-note">Prefer email? Reach out directly and mention Digital Fluency.</p>
+      </form>
+
+      <div class="payments">
+        <h3>Accepted Payment Methods</h3>
+        <div class="payment-methods">
+          <span>Cash</span>
+          <span>Venmo</span>
+          <span>PayPal</span>
+          <span>Cash App</span>
+          <span>Apple Cash</span>
+          <span>Cryptocurrency</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <footer>
+    <div class="container">
+      <p><strong>Digital Fluency</strong></p>
+      <p style="margin-top: 8px;">Practical computer skills for kids, adults, and schools.</p>
+      <p style="margin-top: 16px; font-size: 0.9rem;">Local service available • Remote sessions offered</p>
+    </div>
+  </footer>
+</body>
+</html>
